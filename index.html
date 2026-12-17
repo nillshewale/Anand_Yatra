@@ -3,61 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anand_Yatra</title>
+
+<title>Anand Yatra | आनंदयात्रा</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #e5e5e5;
-    color: #292929;
+  font-family: Arial, sans-serif;
+  background: #f1f2f3;
+  color: #333;
 }
 
 header {
-    background: #d6d6d6;
-    padding: 25px 15px;
-    text-align: center;
+  background: #343a40;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
 }
 
 header h1 {
-    margin: 0;
-    font-size: 30px;
+  font-size: 30px;
+  margin-bottom: 8px;
 }
 
 header p {
-    margin-bottom: 0;
+  color: #ddd;
 }
 
-.container {
-    padding: 20px;
-    max-width: 600px;
-    margin: auto;
+nav {
+  background: #fff;
+  padding: 14px;
+  text-align: center;
 }
 
-.card {
-    background: #f5f5f5;
-    padding: 20px;
-    border-radius: 15px;
-    margin-top: 20px;
+nav a {
+  color: #343a40;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
 }
 
-button {
-    background: #444444;
-    color: white;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 8px;
-    font-size: 16px;
-    width: 100%;
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: #e2e5e8;
+}
+
+.hero h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  background: #343a40;
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+section {
+  padding: 35px 16px;
+  max-width: 850px;
+  margin: auto;
+}
+
+section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.trip-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.trip-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.trip-info {
+  padding: 20px;
+}
+
+.trip-info p {
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+form {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 7px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+form button {
+  width: 100%;
+}
+
+#message {
+  margin-top: 15px;
+  text-align: center;
+  line-height: 1.6;
 }
 
 footer {
-    text-align: center;
-    padding: 20px;
+  background: #343a40;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  line-height: 1.8;
 }
 </style>
 </head>
@@ -65,28 +155,187 @@ footer {
 <body>
 
 <header>
-    <h1>🌸 आनंद यात्रा</h1>
-    <p>आपली सहल, आपला आनंद!</p>
+  <h1>आनंदयात्रा</h1>
+  <p>आपला प्रवास, आपल्या माणसांसोबत!</p>
 </header>
 
-<div class="container">
+<nav>
+  <a href="#home">मुख्यपृष्ठ</a>
+  <a href="#trips">सहली</a>
+  <a href="#register">नोंदणी</a>
+</nav>
 
-    <div class="card">
-        <h2>आमच्या सहलींमध्ये आपले स्वागत आहे!</h2>
-        <p>नवीन सहलींची माहिती आणि ऑनलाइन नोंदणीसाठी आमच्या वेबसाइटला भेट द्या.</p>
-        <button>सहलींची माहिती</button>
-    </div>
-
-    <div class="card">
-        <h2>संपर्क साधा</h2>
-        <p>सहलीसंबंधी अधिक माहितीसाठी आयोजकांशी संपर्क साधा.</p>
-    </div>
-
+<div class="hero" id="home">
+  <h2>चला, आनंदयात्रेला!</h2>
+  <p>
+    नवीन ठिकाणे पाहूया, सुंदर आठवणी बनवूया
+    आणि एकत्र प्रवासाचा आनंद घेऊया.
+  </p>
+  <a href="#trips" class="btn">सहली पहा</a>
 </div>
 
+<section id="trips">
+  <h2>आमच्या आगामी सहली</h2>
+  <div id="tripList">
+    सहलींची माहिती लोड होत आहे...
+  </div>
+</section>
+
+<section id="register">
+  <h2>सहलीसाठी नोंदणी करा</h2>
+
+  <form id="registrationForm">
+
+    <label>सहल निवडा</label>
+    <select id="tripSelect" required>
+      <option value="">सहल निवडा</option>
+    </select>
+
+    <label>पूर्ण नाव</label>
+    <input type="text" id="fullName" required>
+
+    <label>मोबाईल नंबर</label>
+    <input type="tel" id="mobile" pattern="[0-9]{10}" maxlength="10" required>
+
+    <label>वय</label>
+    <input type="number" id="age" min="1" max="120" required>
+
+    <label>गाव</label>
+    <input type="text" id="village" required>
+
+    <button type="submit" class="btn">
+      नोंदणी करा
+    </button>
+
+    <p id="message"></p>
+
+  </form>
+</section>
+
 <footer>
-    © 2026 Anand_Yatra
+  <h3>आनंदयात्रा</h3>
+  <p>आपला प्रवास सुखाचा आणि आनंददायी होवो!</p>
+  <p>© 2026 Anand_Yatra</p>
 </footer>
+
+<script>
+
+// SUPABASE CONNECTION
+const SUPABASE_URL = "sb_publishable_0qyANKUe36vFVijMaBl8KQ_aecW2ssI";
+const SUPABASE_KEY = "https://xoppoyklkwamddviocpt.supabase.co/rest/v1/";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// LOAD TRIPS
+async function loadTrips() {
+
+  const { data, error } = await supabaseClient
+    .from("trips")
+    .select("*")
+    .eq("registration_open", true);
+
+  const list = document.getElementById("tripList");
+  const select = document.getElementById("tripSelect");
+
+  if (error) {
+    list.innerHTML = "सहलींची माहिती सध्या उपलब्ध नाही.";
+    return;
+  }
+
+  list.innerHTML = "";
+  select.innerHTML = '<option value="">सहल निवडा</option>';
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "सध्या कोणत्याही सहली उपलब्ध नाहीत.";
+    return;
+  }
+
+  data.forEach(trip => {
+
+    const card = document.createElement("div");
+    card.className = "trip-card";
+
+    if (trip.image_url) {
+      const img = document.createElement("img");
+      img.src = trip.image_url;
+      img.alt = trip.title || "सहल";
+      card.appendChild(img);
+    }
+
+    const info = document.createElement("div");
+    info.className = "trip-info";
+
+    const title = document.createElement("h3");
+    title.textContent = trip.title || "";
+
+    const destination = document.createElement("p");
+    destination.textContent = "ठिकाण: " + (trip.destination || "");
+
+    const date = document.createElement("p");
+    date.textContent = "तारीख: " + (trip.trip_date || "");
+
+    const fee = document.createElement("p");
+    fee.textContent = "शुल्क: ₹" + (trip.fee_per_person || 0);
+
+    const description = document.createElement("p");
+    description.textContent = trip.description || "";
+
+    info.append(title, destination, date, fee, description);
+    card.appendChild(info);
+    list.appendChild(card);
+
+    const option = document.createElement("option");
+    option.value = trip.id;
+    option.textContent = trip.title;
+    select.appendChild(option);
+
+  });
+}
+
+// REGISTRATION
+document.getElementById("registrationForm")
+.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const message = document.getElementById("message");
+  const button = this.querySelector("button");
+
+  button.disabled = true;
+  message.textContent = "नोंदणी होत आहे...";
+
+  const registration = {
+  trip_id: Number(document.getElementById("tripSelect").value),
+  full_name: document.getElementById("fullName").value.trim(),
+  mobile: document.getElementById("mobile").value.trim(),
+  age: Number(document.getElementById("age").value),
+  village: document.getElementById("village").value.trim()
+};
+
+  const { error } = await supabaseClient
+    .from("registrations")
+    .insert([registration]);
+
+  if (error) {
+    message.textContent =
+      "नोंदणी झाली नाही. कृपया आयोजकाशी संपर्क साधा.";
+  } else {
+    message.textContent =
+      "तुमची नोंदणी प्राप्त झाली आहे. आयोजकांकडून संपर्क केला जाईल.";
+
+    this.reset();
+  }
+
+  button.disabled = false;
+
+});
+
+loadTrips();
+
+</script>
 
 </body>
 </html>
